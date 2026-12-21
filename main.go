@@ -25,6 +25,7 @@ func NewRouter(serverPort ...string) *gin.Engine {
 	router.Use(gin.Recovery())
 	router.GET("/health/live", LiveHealthHandler())
 	router.GET("/ping", ServerPingHandler(configuredPort))
+	newInvoiceHandler(newInvoiceRepository()).registerRoutes(router)
 	return router
 }
 

@@ -1,0 +1,10 @@
+services:
+  invoice-microservice:
+    build:
+      context: .
+      dockerfile: ./dockerfile
+    ports:
+      - "8383:8383"
+    environment:
+      BILLINGGO_CONFIG_FILE: /app/config/config.env
+    restart: on-failure
